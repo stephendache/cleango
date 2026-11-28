@@ -9,3 +9,6 @@ This repository is a specification pack, not a running application. It is intend
 
 ## Working assumptions
 Nigeria/NGN, one company, approved staff, manual bank transfer confirmation and manual payouts, no mandatory client account. Multiple workers per job supported; no continuous location tracking, AI cleaning-quality scoring or automatic bank disbursement in MVP. These are proposed defaults, not client-confirmed requirements. Confirm tax, cancellation, data retention, labor rules, branding, service areas and support arrangements before launch.
+
+## Delivery surfaces
+One native Expo app for all four internal roles (iOS and Android), Next.js admin web dashboard, and account-free client web tracker. Shared Supabase backend and API. This replaces the earlier web-only mobile architecture. Start with development builds, not store release. Organization-owned Apple/Google accounts and EAS configuration are required for distribution; budget and review requirements remain to be confirmed.

@@ -17,3 +17,5 @@ All records organization-scoped. Deny by default, enforce on server and RLS; UI 
 | Read audit | yes | finance subset | ops subset | no | no |
 
 Client access uses scoped bearer token, not Supabase user role. Store token hash, expiry, revocation, purpose. Exchange token for restricted session where feasible; avoid token logging, analytics leakage and referrer leakage. Rotate/revoke on request. Private signed image URLs short-lived.
+
+The same matrix applies to native iOS/Android and web admin. All four internal roles use one mobile app; admin roles additionally use web. Staff cannot access admin routes, and clients cannot use internal login. Default one role per organization membership; multiple simultaneous roles are not required in MVP. No role switching or self-assignment without an explicit future authorization model.

@@ -35,3 +35,7 @@ Invoice total calculated server-side; confirmed payments sum >= total before pub
 
 ## State machines
 Invoice: draft -> issued -> paid; issued -> void (only unpaid; refund handling manual). Payment: pending -> confirmed/rejected. Job: draft -> open -> partially_assigned -> assigned -> in_progress -> under_review -> completed; open/assigned may cancel or reschedule by authorized actor; under_review -> rework_required -> in_progress -> under_review. Assignment: accepted -> en_route(optional) -> checked_in -> submitted -> approved; cancellation/reassignment before check-in; exceptions handled explicitly. Earning: payable -> paid or failed attempt -> payable. Track order status separately, aggregate multiple jobs; send order completion only when all required jobs approved. Partial payment and payout disputes require policy confirmation.
+
+## Native additions
+- device_registrations: org_id, membership_id, installation_id, platform, encrypted/restricted push_token, enabled, last_seen_at, revoked_at; unique installation association; revoke previous association atomically on shared-device sign-in.
+- notification_inbox: org_id, recipient_membership_id, event_id, safe title/body, target_type/id, read_at; unique recipient/event. Outbox supports email/push channels with independent dedup keys. Device registrations and inbox are owner-scoped; worker uses narrow server-only access.

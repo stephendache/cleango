@@ -13,5 +13,8 @@
 | US10 | client to receive updates | welcome/invoice/payment/arrival/completion emails queued once; retries safe; completion independent of payout |
 | US11 | client to review service | survey scheduled 60 minutes after final approval; one response; no early submission |
 | US12 | admin to audit operations | authorized reports, immutable audit events, filter by date/job; no sensitive data leakage |
-| US13 | staff to install PWA | usable on actual Android/iOS; manifest/icons; camera and location denial guidance; no sensitive offline cache |
+| US13 | internal user to install native app | same app on Android/iOS; correct role dashboard after login; camera/location denial guidance; no sensitive offline cache |
 | US14 | supervisor to handle exceptions | explicit reason, actor, timestamp and original failed validation preserved; no silent bypass |
+
+| US15 | administrator to work from mobile or web | all permitted workflows accessible on both; changes synchronized via shared API; forbidden actions fail on both |
+| US16 | internal user to receive mobile notifications | opt-in; appropriate recipient only; no sensitive payload; deep link rechecks role; logout revokes device association |

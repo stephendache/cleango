@@ -1,5 +1,5 @@
 # Verification plan
-Use Vitest for domain logic, local Supabase integration tests for RLS/transactions, Cypress E2E for journeys. CI runs lint, typecheck, unit, integration, build and E2E. Use synthetic data, mock email provider in tests; no real money/email. Record actual command output and pass/fail, not assumed success.
+Use Vitest for domain logic, local Supabase integration tests for RLS/transactions, Cypress web E2E, React Native Testing Library and Maestro mobile E2E for journeys. CI runs lint, typecheck, unit, integration, build and E2E. Use synthetic data, mock email provider in tests; no real money/email. Record actual command output and pass/fail, not assumed success.
 
 | Test | Expected |
 |---|---|
@@ -24,4 +24,7 @@ Use Vitest for domain logic, local Supabase integration tests for RLS/transactio
 | Private image URL/cache | expired/unauthorized requests fail |
 | Backup restore | test restore documented |
 
-Manual real-device gate: iPhone Safari browser and installed PWA; Android Chrome browser and installed PWA. Test actual property interior/entrance/outside, permission denial/revocation, camera, large photos, weak network, screen lock, retry, timezone, PWA update and logout cache. Measure false reject/accept rates; calibrate radius and accuracy threshold with client. Test screen reader/keyboard, invoice PDF and real email deliverability in approved staging. UAT roles sign off end-to-end. No production readiness claim before these gates.
+Manual real-device gate: Physical iPhone and Android devices running signed Expo preview/release builds; Safari and Chrome for client tracking/admin web. Test actual property interior/entrance/outside, permission denial/revocation, camera, large photos, weak network, screen lock, retry, timezone, app update, secure session expiry, logout and draft cleanup. Measure false reject/accept rates; calibrate radius and accuracy threshold with client. Test screen reader/keyboard, invoice PDF and real email deliverability in approved staging. UAT roles sign off end-to-end. No production readiness claim before these gates.
+
+## Native/mobile parity and release gates
+Test all four roles on both OSes: login, revoked membership, expired token, restricted navigation/deep links, direct API denial, mobile admin onboarding/invoice/approval/payout and mobile-to-web synchronization. Test foreground location permission including approximate-only and revoked access, camera denial, low storage, interrupted upload, process termination and retry; no false attendance. Test push opt-in/out, device token rotation, shared-device logout, foreground/background notification handling and no sensitive payload. Test native accessibility, dynamic text, touch targets and safe areas. Verify build profiles, signed artifacts, TestFlight/Play test install and upgrade; record OS/device matrix. Emulators do not replace real property tests. Store acceptance remains external.

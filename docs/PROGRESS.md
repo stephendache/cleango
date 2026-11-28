@@ -6,3 +6,6 @@ Confirm client branding, scope, payment and refund rules, staff pay policy, priv
 
 ## Phase log
 Record phase, date, changes, migration IDs, commands/results, manual checks, blockers and approval here.
+
+## Architecture revision
+Native mobile app for all four internal roles plus admin web and client tracker confirmed in conversation. Proposed implementation choices: Expo, pnpm workspaces, EAS, Maestro, SecureStore, push notifications. No application code or tests yet; signing, store accounts, branding and policies outstanding.

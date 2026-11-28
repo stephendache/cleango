@@ -29,3 +29,6 @@ JSON request/response, authenticated session for admin/staff, scoped client sess
 | GET /api/reports | authorized filtered CSV/JSON |
 
 For check-in/out require assignment ownership, correct phase, fresh location sample, valid session, matching task evidence, no duplicate final submission. Reject invalid state transitions. Use private upload URLs or multipart server upload with limits. Define exact OpenAPI schemas during phase 1 before implementing endpoints; this is a contract outline, not a finished OpenAPI document.
+
+## Mobile extensions
+Mobile uses Authorization: Bearer access token; verify active membership on every request. Add GET /api/me (role and permissions), POST /api/devices (register/update own push token), DELETE /api/devices/:id (revoke own registration). Add role-scoped list/detail endpoints for each admin module, invoice PDF/receipt download, membership management, notification inbox and read acknowledgement. Define exact schemas in phase 1. Device registration must not permit associating tokens with arbitrary users. Push deep links contain opaque IDs only; authorize on open. Web and mobile call the same domain services.
